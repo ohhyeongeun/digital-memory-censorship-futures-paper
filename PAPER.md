@@ -13,7 +13,7 @@
 
 ## Abstract
 
-Automated content-moderation and copyright-enforcement systems have become central infrastructure for governing online cultural memory. Yet public discourse frequently oscillates between dismissive minimization of false-positive takedowns and sensationalist claims of inevitable digital erasure. This working paper adopts a futures-studies and design-fiction methodology to examine the speculative *earworm* (`이어웜`) automated copyright-enforcement archival-loss scenario alongside five speculative and satirical YouTube videos by Tom Scott (2012–2018). Treating these media texts as diegetic prototypes rather than forecasts, we map each fictional motif onto verified peer-reviewed scholarship and statutory frameworks spanning algorithmic copyright filtering (Content ID, DMCA notice-and-takedown, EU CDSM Directive Article 17), reference rot and digital-dark-age archival loss, social scoring, privatized oversight, brittle platform automation, and the political economy of the digital afterlife. To move beyond qualitative critique, we present a transparent discrete-time and Monte Carlo archival survival model comparing three preservation regimes across a 50-year horizon. Under stylized baseline assumptions, a centralized single-point-of-failure platform yields an archival half-life of **11.24 years** (50-year survival: **4.58%** analytical, **4.66%** Monte Carlo), a correlated commercial multi-host configuration yields **23.30 years** (**22.59%** analytical, **21.74%** Monte Carlo), and a decentralized open-standard archive modeled on LOCKSS/OAIS design principles achieves **629.84 years** (**94.65%** analytical, **94.38%** Monte Carlo). Sensitivity sweeps show that reducing takedown correlation and embedding independent audit-repair loops contribute far more to long-term memory resilience than naive commercial replication alone.
+Automated content-moderation and copyright-enforcement systems have become central infrastructure for governing online cultural memory. Yet public debate frequently oscillates between dismissive minimization of false-positive takedowns and sensationalist claims of inevitable digital erasure. This working paper adopts a futures-studies and design-fiction methodology to examine the speculative *earworm* (`이어웜`) automated copyright-enforcement archival-loss scenario alongside five speculative and satirical YouTube videos by Tom Scott (2012–2018). Treating these media texts as diegetic prototypes rather than forecasts, we map each fictional motif onto verified peer-reviewed scholarship and statutory frameworks spanning algorithmic copyright filtering (Content ID, DMCA notice-and-takedown, EU CDSM Directive Article 17), reference rot and digital-dark-age archival loss, social scoring, privatized oversight, brittle platform automation, and the political economy of the digital afterlife. To move beyond qualitative critique, we present a transparent discrete-time and Monte Carlo archival survival model comparing three preservation regimes across a 50-year horizon. Under stylized baseline assumptions, a centralized single-point-of-failure platform yields an archival half-life of **11.24 years** (50-year survival: **4.58%** analytical, **4.66%** Monte Carlo), a correlated commercial multi-host configuration yields **23.30 years** (**22.59%** analytical, **21.74%** Monte Carlo), and a decentralized open-standard archive modeled on LOCKSS/OAIS design principles achieves a stylized relative half-life benchmark of **629.84 years** (**94.65%** analytical, **94.38%** Monte Carlo)—intended for correlation-sensitivity comparison rather than as an expected real-world calendar lifetime. Sensitivity sweeps show that reducing takedown correlation and embedding independent audit-repair loops contribute far more to long-term memory resilience than naive commercial replication alone.
 
 ---
 
@@ -64,7 +64,7 @@ where $p_{\text{node}} = 1 - (1 - p_{\text{rot}})(1 - (1 - \rho)q_{\text{td}})$ 
 
 $$t_{1/2} = \frac{\ln 0.5}{\ln(1 - h)}.$$
 
-All parameter values are **stylized scenario inputs** for comparative stress-testing rather than empirical estimates of any specific vendor or platform.
+Note that the equation for $h$ is a **closed-form approximation** in which audit repair acts continuously before simultaneous extinction across all $N$ replicas, whereas the Monte Carlo simulation conditions repair strictly on $\ge 1$ surviving copy (causing a small divergence at high failure rates). All parameter values are **stylized scenario inputs** for comparative stress-testing rather than empirical estimates of any specific vendor or platform.
 
 ### 4.2 Baseline Results (50-Year Horizon, 5,000 Monte Carlo Items, Seed = 42)
 
@@ -80,7 +80,7 @@ Sweeping $p_{\text{fp}}$ from $0.5\%$ to $12.0\%$ per year illustrates the struc
 
 - **Centralized ($N=1$):** half-life falls from **17.97 yr** ($p_{\text{fp}}=0.5\%$) to **5.95 yr** ($p_{\text{fp}}=12.0\%$).
 - **Commercial Multi-Host ($N=3$, $\rho=0.75$):** half-life falls from **55.48 yr** to **9.85 yr**—demonstrating that correlated enforcement policies erase most redundancy gains.
-- **Decentralized Open ($N=6$, $\rho=0.05$):** half-life remains between **659.83 yr** and **314.89 yr** across the same range.
+- **Decentralized Open ($N=6$, $\rho=0.05$):** stylized half-life benchmark remains between **659.82 yr** and **314.89 yr** across the same range.
 
 ## 5. Policy and Archival Governance Implications
 
@@ -90,7 +90,7 @@ Sweeping $p_{\text{fp}}$ from $0.5\%$ to $12.0\%$ per year illustrates the struc
 
 ## 6. Limitations
 
-This working paper relies on stylized scenario parameters to isolate structural dynamics rather than empirical measurements of proprietary platform takedown logs (which remain largely opaque to independent researchers; see Perel & Elkin-Koren, 2016; Gorwa et al., 2020). Furthermore, the model treats object value uniformly and omits selective archival curation, jurisdictional variation, and cryptographic migration costs.
+This working paper relies on stylized scenario parameters to isolate structural dynamics rather than empirical measurements of proprietary platform takedown logs (which remain largely opaque to independent researchers; see Perel & Elkin-Koren, 2016; Gorwa et al., 2020). Furthermore, the model treats object value uniformly and omits selective archival curation, jurisdictional variation, and cryptographic migration costs. Any accompanying Lean 4 formalization certifies **internal logical invariants** on the discrete model only and does not imply external empirical validity.
 
 ## 7. AI-Assistance Disclosure
 
