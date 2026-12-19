@@ -2,11 +2,15 @@
 
 **A Design-Fiction Review of Automated Copyright Enforcement, Platform Governance, and Archival Resilience**
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25418442.svg)](https://doi.org/10.5281/zenodo.25418442)
+[![License: MIT](https://img.shields.io/badge/Code-MIT-blue.svg)](LICENSE)
+[![Paper: CC BY 4.0](https://img.shields.io/badge/Paper%20%26%20Figures-CC--BY--4.0-lightgrey.svg)](LICENSE)
+
 - **Author:** Hyeon-Geun Oh (오현근)
 - **Affiliation:** Department of Cadastral Science, Cheongju University, Cheongju, Republic of Korea
 - **ORCID:** [https://orcid.org/0009-0007-6327-2520](https://orcid.org/0009-0007-6327-2520)
 - **Version:** `0.1.0` (Working Paper — `2026-12-19`)
-- **Zenodo Release Status:** Not yet released (held pending author review; see `submission/PREPRINT_CHECKLIST.md`)
+- **Zenodo Release Status:** Archived & Open — [10.5281/zenodo.25418442](https://doi.org/10.5281/zenodo.25418442)
 
 > **Epistemic Framing:** The *Open Mystery Worldview* `이어웜` ("earworm") scenario and the five Tom Scott YouTube videos analyzed in this repository are treated strictly as **speculative cultural artifacts / design-fiction scenarios**, not as literal predictions or empirical claims.
 
@@ -57,6 +61,22 @@ pytest -v
 # 3. Compile LaTeX manuscript
 cd paper
 pdflatex paper.tex && bibtex paper && pdflatex paper.tex && pdflatex paper.tex
+```
+
+## How to Cite
+
+> Oh, H.-G. (2026). *Algorithmic Enclosure and Digital Memory Loss: A Design-Fiction Review of Automated Copyright Enforcement, Platform Governance, and Archival Resilience* (Version v0.1.0). Zenodo. https://doi.org/10.5281/zenodo.25418442
+
+```bibtex
+@software{oh2026digitalmemoryloss,
+  author       = {Oh, Hyeon-Geun},
+  title        = {Algorithmic Enclosure and Digital Memory Loss: A Design-Fiction Review of Automated Copyright Enforcement, Platform Governance, and Archival Resilience},
+  year         = {2026},
+  version      = {v0.1.0},
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.25418442},
+  url          = {https://doi.org/10.5281/zenodo.25418442}
+}
 ```
 
 ## Licensing
