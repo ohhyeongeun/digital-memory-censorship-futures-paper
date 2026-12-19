@@ -69,3 +69,11 @@ This repository uses a **dual license** (see [`LICENSE`](LICENSE)):
 ## AI-Assistance Disclosure
 
 Generative AI assistance (Gemini, Google) was used to assist with literature discovery verification, LaTeX/Markdown structural drafting, Python simulation scaffolding, unit-test authoring, and repository packaging. The author, Hyeon-Geun Oh (오현근), reviewed and retains full responsibility for all conceptual framing, assumptions, citations, and final scholarly outputs.
+
+## Formal Verification (Lean 4)
+
+Core mathematical invariants of `src/archival_model.py` are formally verified in pure Lean 4 core (`leanprover/lean4:v4.37.1`, zero Mathlib dependency, zero `sorry`, zero custom `axiom`):
+
+- File: [`Formalization/ArchivalSurvivalInvariants.lean`](Formalization/ArchivalSurvivalInvariants.lean)
+- Key theorems: unit-interval survival bounds (`survivalCurve_bounded`), `S(0) = 1`, monotonicity in time and hazard (`survivalCurve_antitone_time`, `survivalCurve_antitone_hazard`), takedown appeal and audit repair reductions, weak and strict redundancy dominance over centralized SPOF (`redundancy_increases_annual_survival`, `redundancy_strictly_increases_survival_curve`), and half-life threshold dominance (`redundancy_dominates_half_life`).
+- Verify locally: `lean Formalization/ArchivalSurvivalInvariants.lean`
