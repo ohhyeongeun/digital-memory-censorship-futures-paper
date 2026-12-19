@@ -1,0 +1,80 @@
+{
+  "horizon_years": 50,
+  "monte_carlo_items": 5000,
+  "seed": 42,
+  "regimes": [
+    {
+      "name": "Centralized Platform (SPOF)",
+      "short_label": "Centralized (N=1)",
+      "replicas": 1,
+      "p_fp": 0.04,
+      "p_rot": 0.02,
+      "p_shock": 0.015,
+      "appeal_recovery": 0.35,
+      "takedown_correlation": 1.0,
+      "audit_repair": 0.0,
+      "annual_total_loss_prob": 0.059798,
+      "half_life_years": 11.24,
+      "survival_year_10": 0.5398,
+      "survival_year_25": 0.2141,
+      "survival_year_50": 0.0458,
+      "mc_survival_year_50": 0.0466
+    },
+    {
+      "name": "Correlated Commercial Multi-Host",
+      "short_label": "Commercial Multi-Host (N=3)",
+      "replicas": 3,
+      "p_fp": 0.04,
+      "p_rot": 0.02,
+      "p_shock": 0.01,
+      "appeal_recovery": 0.35,
+      "takedown_correlation": 0.75,
+      "audit_repair": 0.25,
+      "annual_total_loss_prob": 0.029313,
+      "half_life_years": 23.3,
+      "survival_year_10": 0.7427,
+      "survival_year_25": 0.4753,
+      "survival_year_50": 0.2259,
+      "mc_survival_year_50": 0.2174
+    },
+    {
+      "name": "Decentralized Open-Standard Archive",
+      "short_label": "Decentralized Open (N=6)",
+      "replicas": 6,
+      "p_fp": 0.01,
+      "p_rot": 0.015,
+      "p_shock": 0.001,
+      "appeal_recovery": 0.8,
+      "takedown_correlation": 0.05,
+      "audit_repair": 0.85,
+      "annual_total_loss_prob": 0.0011,
+      "half_life_years": 629.84,
+      "survival_year_10": 0.9891,
+      "survival_year_25": 0.9729,
+      "survival_year_50": 0.9465,
+      "mc_survival_year_50": 0.9438
+    }
+  ],
+  "sensitivity_p_fp_half_life": {
+    "p_fp": [
+      0.005, 0.01, 0.015, 0.02, 0.025, 0.03, 0.035, 0.04,
+      0.045, 0.05, 0.055, 0.06, 0.065, 0.07, 0.075, 0.08,
+      0.085, 0.09, 0.095, 0.1, 0.105, 0.11, 0.115, 0.12
+    ],
+    "Centralized (N=1)": [
+      17.97, 16.568, 15.364, 14.321, 13.407, 12.601, 11.883, 11.241,
+      10.663, 10.14, 9.664, 9.23, 8.832, 8.465, 8.126, 7.813,
+      7.522, 7.251, 6.998, 6.761, 6.539, 6.33, 6.134, 5.948
+    ],
+    "Commercial Multi-Host (N=3)": [
+      55.476, 46.391, 39.849, 34.913, 31.057, 27.961, 25.421, 23.299,
+      21.499, 19.954, 18.614, 17.439, 16.401, 15.478, 14.651, 13.906,
+      13.231, 12.618, 12.057, 11.543, 11.07, 10.633, 10.228, 9.852
+    ],
+    "Decentralized Open (N=6)": [
+      659.825, 629.844, 602.469, 577.372, 554.282, 532.967, 513.229, 494.9,
+      477.834, 461.906, 447.004, 433.033, 419.908, 407.555, 395.907, 384.906,
+      374.5, 364.641, 355.287, 346.4, 337.947, 329.896, 322.22, 314.892
+    ]
+  }
+}

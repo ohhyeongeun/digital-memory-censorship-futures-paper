@@ -1,2 +1,71 @@
-# digital-memory-censorship-futures-paper
-Speculative futures-studies &amp; algorithmic-governance working paper on automated copyright enforcement, archival loss, and decentralized preservation resilience.
+# Algorithmic Enclosure and Digital Memory Loss
+
+**A Design-Fiction Review of Automated Copyright Enforcement, Platform Governance, and Archival Resilience**
+
+- **Author:** Hyeon-Geun Oh (오현근)
+- **Affiliation:** Department of Cadastral Science, Cheongju University, Cheongju, Republic of Korea
+- **ORCID:** [https://orcid.org/0009-0007-6327-2520](https://orcid.org/0009-0007-6327-2520)
+- **Version:** `0.1.0` (Working Paper — `2026-12-19`)
+- **Zenodo Release Status:** Not yet released (held pending author review; see `submission/PREPRINT_CHECKLIST.md`)
+
+> **Epistemic Framing:** The *Open Mystery Worldview* `이어웜` ("earworm") scenario and the five Tom Scott YouTube videos analyzed in this repository are treated strictly as **speculative cultural artifacts / design-fiction scenarios**, not as literal predictions or empirical claims.
+
+## Key Simulation Findings (50-Year Horizon)
+
+Under stylized baseline assumptions (`src/archival_model.py`, 5,000 Monte Carlo items, seed `42`):
+
+| Preservation Regime | Replicas ($N$) | Takedown Corr. ($\rho$) | Annual Loss ($h$) | Half-Life ($t_{1/2}$) | Year 50 Survival (Analytic / MC) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Centralized Platform (SPOF) | 1 | 1.00 | 0.0598 | **11.24 yr** | 4.58% / 4.66% |
+| Correlated Commercial Multi-Host | 3 | 0.75 | 0.0293 | **23.30 yr** | 22.59% / 21.74% |
+| Decentralized Open-Standard Archive | 6 | 0.05 | 0.0011 | **629.84 yr** | 94.65% / 94.38% |
+
+Full simulation outputs are saved in [`results/summary_metrics.json`](results/summary_metrics.json), and vector plots are generated locally via `python3 -m src.archival_model`.
+
+## Repository Structure
+
+```text
+.
+├── CITATION.cff                   # Zenodo-compatible metadata (single SPDX: CC-BY-4.0)
+├── LICENSE                        # Dual license notice (MIT code + CC-BY-4.0 paper/figures)
+├── PAPER.md                       # Full Markdown working paper
+├── README.md                      # This overview
+├── pyproject.toml                 # pytest configuration
+├── paper/
+│   ├── paper.tex                  # LaTeX manuscript (compiles with pdflatex + bibtex)
+│   └── references.bib             # 24 verified academic/official + 5 media BibTeX entries
+├── results/
+│   └── summary_metrics.json       # Reproducible metrics & sensitivity sweep
+├── src/
+│   ├── __init__.py
+│   └── archival_model.py          # Analytical & Monte Carlo archival survival model
+├── tests/
+│   └── test_archival_model.py     # Unit tests (pytest)
+└── submission/
+    └── PREPRINT_CHECKLIST.md      # Pre-release & Zenodo gating checklist
+```
+
+## Reproducing Simulation, Tests & PDF
+
+```bash
+# 1. Regenerate metrics JSON and figures (PDF, PNG, SVG)
+python3 -m src.archival_model
+
+# 2. Run unit test suite
+pytest -v
+
+# 3. Compile LaTeX manuscript
+cd paper
+pdflatex paper.tex && bibtex paper && pdflatex paper.tex && pdflatex paper.tex
+```
+
+## Licensing
+
+This repository uses a **dual license** (see [`LICENSE`](LICENSE)):
+- **Code (`src/`, `tests/`, `pyproject.toml`):** MIT License
+- **Paper, documentation, figures & tables (`paper/`, `PAPER.md`, `README.md`, `results/`, `submission/`):** [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/)
+- **`CITATION.cff` SPDX license field:** `"CC-BY-4.0"` (single SPDX string for Zenodo compatibility)
+
+## AI-Assistance Disclosure
+
+Generative AI assistance (Gemini, Google) was used to assist with literature discovery verification, LaTeX/Markdown structural drafting, Python simulation scaffolding, unit-test authoring, and repository packaging. The author, Hyeon-Geun Oh (오현근), reviewed and retains full responsibility for all conceptual framing, assumptions, citations, and final scholarly outputs.

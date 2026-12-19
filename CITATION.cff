@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this working paper, dataset, or simulation code, please cite it using the metadata below."
+title: "Algorithmic Enclosure and Digital Memory Loss: A Design-Fiction Review of Automated Copyright Enforcement, Platform Governance, and Archival Resilience"
+type: software
+authors:
+  - family-names: "Oh"
+    given-names: "Hyeon-Geun"
+    alias: "오현근"
+    affiliation: "Department of Cadastral Science, Cheongju University, Cheongju, Republic of Korea"
+    orcid: "https://orcid.org/0009-0007-6327-2520"
+version: "0.1.0"
+date-released: "2026-12-19"
+license: "CC-BY-4.0"
+repository-code: "https://github.com/ohhyeongeun/digital-memory-censorship-futures-paper"
+keywords:
+  - futures studies
+  - design fiction
+  - algorithmic copyright enforcement
+  - digital preservation
+  - archival resilience
+  - platform governance
+  - Content ID
+  - digital dark age
+abstract: >-
+  This working paper reframes the speculative "earworm / automated copyright-enforcement
+  archival-loss" scenario (from the author's Open Mystery Worldview notes) alongside five
+  speculative and satirical YouTube videos by Tom Scott (2012–2018) as design-fiction
+  artifacts rather than literal predictions. Grounding each narrative motif in peer-reviewed
+  scholarship and statutory frameworks on automated copyright filtering, link rot, digital
+  preservation, social scoring, surveillance capitalism, and the digital afterlife, the paper
+  presents a transparent discrete-time and Monte Carlo archival survival model comparing
+  centralized single-point-of-failure hosting, correlated commercial multi-hosting, and
+  decentralized open-standard preservation architectures.

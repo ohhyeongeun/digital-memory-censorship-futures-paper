@@ -1,0 +1,179 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[expansion=false]{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[round,authoryear]{natbib}
+\usepackage[
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  citecolor=blue!55!black,
+  urlcolor=blue!55!black
+]{hyperref}
+
+\hypersetup{
+  pdftitle={Algorithmic Enclosure and Digital Memory Loss: A Design-Fiction Review},
+  pdfauthor={Hyeon-Geun Oh}
+}
+
+\title{\textbf{Algorithmic Enclosure and Digital Memory Loss:}\\
+A Design-Fiction Review of Automated Copyright Enforcement,\\
+Platform Governance, and Archival Resilience}
+
+\author{
+  Hyeon-Geun Oh\thanks{Korean name: O Hyeon-geun (see \texttt{PAPER.md} and \texttt{CITATION.cff} for Hangul rendering). ORCID: \href{https://orcid.org/0009-0007-6327-2520}{0009-0007-6327-2520}. Working paper v0.1.0 (2026-12-19). Dual license: CC-BY-4.0 (manuscript and figures); MIT (code).} \\
+  \small Department of Cadastral Science, Cheongju University \\
+  \small Cheongju, Republic of Korea
+}
+
+\date{December 19, 2026 \quad | \quad Working Paper v0.1.0}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Automated content-moderation and copyright-enforcement systems have become core infrastructure governing contemporary digital memory. Public debate frequently oscillates between minimizing false-positive takedowns and forecasting inevitable civilizational forgetting. Adopting a futures-studies and design-fiction methodology, this working paper examines the speculative \emph{earworm} (\textit{ieowom}) automated copyright-enforcement archival-loss scenario (from the author's \emph{Open Mystery Worldview} notes) alongside five speculative and satirical YouTube videos by Tom Scott (2012--2018). All six items are treated strictly as \emph{speculative cultural artifacts and design-fiction prototypes}, not as literal predictions or empirical claims. Each fictional motif is systematically paired with verified peer-reviewed literature and statutory frameworks on automated copyright filtering, link rot, digital preservation, social scoring, privatized surveillance, brittle automation, and the digital afterlife industry. Finally, a reproducible discrete-time and Monte Carlo archival survival model compares three institutional preservation regimes over a 50-year horizon. Under stylized baseline assumptions, a centralized single-point-of-failure platform yields an archival half-life of $11.24$ years (50-year survival: $4.58\%$ analytical, $4.66\%$ Monte Carlo), a correlated commercial multi-host configuration yields $23.30$ years ($22.59\%$ analytical, $21.74\%$ Monte Carlo), and a decentralized open-standard archive inspired by LOCKSS and OAIS design principles achieves $629.84$ years ($94.65\%$ analytical, $94.38\%$ Monte Carlo). Sensitivity analysis demonstrates that eliminating correlated takedown monocultures and embedding periodic audit-repair loops dominates naive commercial replication for long-term cultural memory resilience.
+\end{abstract}
+
+\section{Introduction}
+
+Contemporary cultural, scientific, and civic records are overwhelmingly born digital and stored inside privately operated, algorithmically mediated platforms rather than public libraries or open repositories. Legal and socio-technical research has documented how statutory safe-harbor regimes incentivize intermediaries to deploy automated notice-and-takedown pipelines and perceptual fingerprinting tools (e.g., Content ID) that systematically tilt enforcement toward removal over fair use, parody, or contextual evaluation \citep{urban2016notice,perel2016accountability,lester2017dilemma,keller2018internet}. In parallel, large-scale empirical audits of scholarly and legal citations demonstrate persistent link rot and reference rot over decade-scale horizons \citep{klein2014scholarly,zittrain2014perma}, lending renewed urgency to \citet{kuny1998digital}'s warning of a potential ``digital dark age.''
+
+This working paper investigates the intersection of \emph{automated copyright enforcement} and \emph{long-term archival loss} through a disciplined futures-studies lens. Specifically, it formalizes the speculative \emph{earworm} (\textit{ieowom}) scenario---a thought experiment in which ubiquitous automated pattern-matching enforcement gradually erodes benign, transformative, or culturally significant recordings hosted on centralized platforms---and reads it alongside five speculative and satirical YouTube videos published by Tom Scott between 2012 and 2018 \citep{scott2012welcometolife,scott2012ios6maps,scott2013oversight,scott2014dangerhumans,scott2018socialcredit}. Rather than treating these cultural artifacts as forecasts, we use them as analytical probes to surface institutional failure modes, then ground every motif in peer-reviewed research, technical standards, and enacted European legislation.
+
+\section{Methodology: Design Fiction as Analytical Instrument}
+
+In futures studies, rigorous scenario analysis maps plausible, possible, and preferable futures to stress-test institutional resilience rather than predicting a single deterministic trajectory \citep{inayatullah2008six}. Within human-computer interaction and science and technology studies, \emph{design fiction} extends this tradition via ``diegetic prototypes'' \citep{kirby2010future}, discursive speculative objects \citep{bleecker2009design,dunne2013speculative}, and world-building practices \citep{coulton2017design} that make invisible governance assumptions legible.
+
+To maintain strict epistemic hygiene, our review enforces three rules:
+\begin{enumerate}
+  \item \textbf{Speculative Corpus Boundary:} All five Tom Scott videos and the \emph{Open Mystery Worldview} earworm scenario are classified explicitly as \emph{speculative cultural artifacts} or satire---never as empirical evidence or literal predictions.
+  \item \textbf{Literature Grounding:} Each narrative motif extracted from the corpus is paired with verified scholarly publications, international preservation standards, or statutory instruments.
+  \item \textbf{Quantitative Translation:} The archival-loss mechanism implied by automated over-blocking and platform centralization is formalized in an open-source, unit-tested survival model (\texttt{src/archival\_model.py}) to compare structural governance choices transparently.
+\end{enumerate}
+
+\section{Mapping the Speculative Corpus to Peer-Reviewed Scholarship}
+
+Table~\ref{tab:corpus-mapping} synthesizes the five Tom Scott videos and the earworm scenario alongside their real-world scholarly and regulatory counterparts.
+
+\begin{table}[htbp]
+\centering
+\caption{Speculative cultural artifacts mapped to verified peer-reviewed literature and statutory frameworks.}
+\label{tab:corpus-mapping}
+\small
+\begin{tabular}{@{}p{3.6cm}p{3.6cm}p{4.3cm}p{3.2cm}@{}}
+\toprule
+\textbf{Artifact (Year)} & \textbf{Speculative / Satirical Motif} & \textbf{Scholarly \& Regulatory Counterpart} & \textbf{Epistemic Distinction} \\
+\midrule
+\emph{Your New Social Credit Score} (2018) \citep{scott2018socialcredit} & Fictional civic scoring system gating speech and social participation & Automated due process \citep{citron2014scored}; China's evolving SCS \citep{creemers2018china}; EU AI Act risk tiers \citep{eu2024aiact} & Explicitly labeled fiction; actual scoring remains heterogeneous and legally contested. \\
+\addlinespace
+\emph{Danger: Humans} (2014) \citep{scott2014dangerhumans} & Non-anthropocentric framing of human persistence as systemic risk & Anticipatory futures thinking \citep{inayatullah2008six}; speculative reframing \citep{dunne2013speculative} & Speculative fable; useful for questioning human-optimal assumptions in automation. \\
+\addlinespace
+\emph{Oversight: Thank you for volunteering, citizen.} (2013) \citep{scott2013oversight} & Privatized, crowdsourced civic surveillance panopticon & Surveillance capitalism \citep{zuboff2019age}; platform governance triangle \citep{gorwa2019platform}; custodianship \citep{gillespie2018custodians} & Satire on privatized oversight; real governance involves competing state, market, and civil actors. \\
+\addlinespace
+\emph{iOS 6 Maps: an explanation from Apple (parody)} (2012) \citep{scott2012ios6maps} & Systemic platform data errors and brittle automated map synthesis & Algorithmic moderation opacity \citep{gorwa2020algorithmic}; reference rot and fragile resolvers \citep{klein2014scholarly,zittrain2014perma} & Parody of a 2012 product rollout; illustrates error amplification in single-source pipelines. \\
+\addlinespace
+\emph{Welcome to Life: the singularity, ruined by lawyers} (2012) \citep{scott2012welcometolife} & Uploaded consciousness gated by DRM, licensing tiers, and EULAs & Digital Afterlife Industry \citep{ohman2017political}; CDSM Art.~17 \citep{eu2019cdsm}; DSA duties \citep{eu2022dsa} & Cyberpunk-inspired fiction; dramatizes legal/commercial enclosure of digital persistence. \\
+\addlinespace
+\emph{Earworm} (\textit{ieowom}) scenario (\emph{Open Mystery Worldview}) & Automated copyright matching causing silent archival attrition & Notice-and-takedown over-blocking \citep{urban2016notice}; algorithmic enforcement \citep{perel2016accountability}; Content ID false positives \citep{lester2017dilemma}; LOCKSS \& OAIS \citep{rosenthal2005requirements,iso14721_2025} & Design-fiction probe motivating the quantitative survival model in Section~\ref{sec:model}. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Automated Copyright Filtering and Algorithmic Censorship}
+
+A central empirical insight from intermediary-liability scholarship is that error costs are structurally asymmetric. When statutory frameworks expose hosting providers to financial liability for infringing user uploads, rational platforms adopt low-friction removal workflows and automated filters that err on the side of over-blocking \citep{urban2016notice,keller2018internet}. \citet{perel2016accountability} demonstrate that algorithmic copyright enforcement converges detection, adjudication, and penalty execution inside opaque private systems with limited public scrutiny. Studying YouTube's Content ID, \citet{lester2017dilemma} highlight the persistent ``dilemma of false positives'' for lawful fair-use and transformative creation, noting that proprietary matching logic prevents creators from predicting or contesting erroneous claims ex ante.
+
+In the European Union, Directive (EU) 2019/790 (the CDSM Directive, notably Article~17) intensified debates over mandatory upload filters for online content-sharing service providers \citep{eu2019cdsm}, while the subsequent Digital Services Act (Regulation (EU) 2022/2065) introduced systemic-risk assessment, transparency, and redress obligations for very large online platforms \citep{eu2022dsa}. Together with \citet{gorwa2020algorithmic}'s analysis of opacity and political friction in automated content moderation, this literature grounds the \emph{earworm} scenario in concrete institutional incentives rather than speculative conspiracy.
+
+\subsection{Link Rot, Platform Enclosure, and the Digital Dark Age}
+
+Even absent active takedowns, digital records face chronic decay. \citet{klein2014scholarly} found that approximately one in five web references in major STM scholarly corpora suffered from reference rot, while \citet{zittrain2014perma} documented severe link and content drift across U.S. Supreme Court opinions and law reviews. Earlier, \citet{kuny1998digital} warned that proprietary formats, hardware obsolescence, and organizational discontinuity threaten electronic memory with a ``digital dark age.''
+
+To counter these threats, \citet{rosenthal2005requirements} distilled three core requirements from the LOCKSS preservation network: (1) eliminating single points of failure, (2) maintaining technological and institutional diversity to avoid monoculture vulnerabilities, and (3) conducting regular audits to detect and repair latent errors before they compound. The Open Archival Information System (OAIS) Reference Model \citep{iso14721_2025} similarly formalizes long-term preservation as an explicit institutional mandate independent of short-term commercial viability.
+
+\subsection{Scoring, Privatized Oversight, and Legal Capture of Digital Persistence}
+
+Tom Scott's remaining speculative videos illuminate adjacent governance pressures. \citet{scott2018socialcredit} exaggerates automated civic scoring into a unified UK bureaucracy; scholarly counterparts examine due-process deficits in predictive scoring \citep{citron2014scored}, the fragmented reality of China's Social Credit System \citep{creemers2018china}, and risk-based prohibitions on social scoring in the EU Artificial Intelligence Act \citep{eu2024aiact}. \citet{scott2013oversight} satirizes privatized surveillance, echoing \citet{zuboff2019age}'s critique of surveillance capitalism, \citet{gillespie2018custodians}'s account of platform custodianship, and \citet{gorwa2019platform}'s platform governance triangle. Finally, \citet{scott2012welcometolife} dramatizes DRM-locked posthumous existence---a motif analyzed rigorously by \citet{ohman2017political} in their study of the commercial incentives shaping the Digital Afterlife Industry.
+
+\section{Quantitative Model of Archival Survival and Half-Life}
+\label{sec:model}
+
+\subsection{Model Formulation}
+
+Consider a digital cultural object stored in a preservation regime with $N \ge 1$ replicas over discrete annual time steps $t \in \{0, 1, \dots, 50\}$. Each year, the object is exposed to four stylized mechanisms:
+\begin{itemize}
+  \item \textbf{Unrecovered false-positive takedown rate:} $q_{\mathrm{td}} = p_{\mathrm{fp}}(1 - r)$, where $p_{\mathrm{fp}} \in [0,1]$ is the annual automated false-positive trigger rate and $r \in [0,1]$ is the probability of successful appeal and reinstatement.
+  \item \textbf{Takedown correlation ($\rho \in [0,1]$):} A fraction $\rho q_{\mathrm{td}}$ acts simultaneously across all replicas (representing a shared fingerprint registry or centralized policy mandate), whereas $(1 - \rho)q_{\mathrm{td}}$ acts independently per replica.
+  \item \textbf{Correlated platform shock ($p_{\mathrm{shock}}$):} Annual probability of simultaneous total loss (e.g., commercial shutdown, licensing sunset, or terms-of-service enclosure).
+  \item \textbf{Independent node loss ($p_{\mathrm{rot}}$) and audit repair ($q_{\mathrm{repair}}$):} Each surviving replica independently fails with probability $p_{\mathrm{rot}}$ (link rot, media decay, or misconfiguration). For $N > 1$, missing replicas are restored from surviving peers during annual audits with probability $q_{\mathrm{repair}}$.
+\end{itemize}
+
+The analytical per-year total loss probability $h$ is
+\begin{equation}
+  h = 1 - (1 - p_{\mathrm{shock}})(1 - \rho q_{\mathrm{td}})\left[1 - p_{\mathrm{node,eff}}^{N}\right],
+\end{equation}
+where $p_{\mathrm{node}} = 1 - (1 - p_{\mathrm{rot}})(1 - (1 - \rho)q_{\mathrm{td}})$, with $p_{\mathrm{node,eff}} = p_{\mathrm{node}}(1 - q_{\mathrm{repair}})$ for $N > 1$ and $p_{\mathrm{node,eff}} = p_{\mathrm{node}}$ for $N = 1$. The analytical survival curve is $S(t) = (1 - h)^t$, yielding an archival half-life (in years) of
+\begin{equation}
+  t_{1/2} = \frac{\ln 0.5}{\ln(1 - h)}.
+\end{equation}
+We validate the analytical model against a discrete-copy Monte Carlo simulation of $5{,}000$ objects per regime (seed $42$) implemented in \texttt{src/archival\_model.py} and verified by seven automated unit tests (\texttt{pytest}). All parameter values represent \emph{stylized scenario inputs} for comparative stress-testing rather than empirical measurements of any named platform.
+
+\subsection{Baseline Results}
+
+Table~\ref{tab:baseline-results} summarizes the three baseline regimes. Under the centralized single-point-of-failure regime ($N=1$), half of all records are lost within $11.24$ years, leaving fewer than $5\%$ intact at year $50$. Adding two additional commercial replicas ($N=3$) under a correlated automated-enforcement regime ($\rho=0.75$) improves the half-life only to $23.30$ years ($22.59\%$ analytical, $21.74\%$ Monte Carlo survival at year $50$). By contrast, a decentralized open-standard archive with six independent institutional nodes ($N=6$, reflecting the lower end of LOCKSS deployment replication noted by \citealt{rosenthal2005requirements}), low takedown correlation ($\rho=0.05$), and strong audit repair ($q_{\mathrm{repair}}=0.85$) achieves an analytical half-life of $629.84$ years and retains $94.65\%$ ($94.38\%$ Monte Carlo) of records after 50 years.
+
+\begin{table}[htbp]
+\centering
+\caption{Baseline 50-year archival survival metrics across three preservation regimes (5,000 Monte Carlo items, seed = 42).}
+\label{tab:baseline-results}
+\small
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\textbf{Regime} & $N$ & $p_{\mathrm{fp}}$ & $\rho$ & \textbf{Annual Loss $h$} & \textbf{Half-Life $t_{1/2}$} & \textbf{Yr 50 (Analytic)} & \textbf{Yr 50 (MC)} \\
+\midrule
+Centralized Platform (SPOF) & 1 & 0.04 & 1.00 & 0.0598 & 11.24 yr & 4.58\% & 4.66\% \\
+Correlated Commercial Multi-Host & 3 & 0.04 & 0.75 & 0.0293 & 23.30 yr & 22.59\% & 21.74\% \\
+Decentralized Open-Standard & 6 & 0.01 & 0.05 & 0.0011 & 629.84 yr & 94.65\% & 94.38\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\IfFileExists{figures/archival_survival.pdf}{%
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/archival_survival.pdf}
+  \caption{(a) Fifty-year Monte Carlo archival survival curves for three governance architectures ($5{,}000$ items per regime, seed $=42$). (b) Log-scale sensitivity of archival half-life to annual automated false-positive takedown rates $p_{\mathrm{fp}} \in [0.5\%, 12.0\%]$.}
+  \label{fig:survival}
+\end{figure}%
+}{}
+
+\subsection{Sensitivity to False-Positive Takedown Rates}
+
+Sweeping $p_{\mathrm{fp}}$ across $[0.5\%, 12.0\%]$ per year (Figure~\ref{fig:survival}b) highlights the structural difference between correlated and independent preservation. Under the centralized regime ($N=1$), half-life declines from $17.97$ years to $5.95$ years. Under the correlated commercial multi-host regime ($N=3, \rho=0.75$), half-life drops sharply from $55.48$ years to $9.85$ years, showing that shared enforcement registries erode most theoretical redundancy gains as automated false positives intensify. In contrast, the decentralized open-standard archive ($N=6, \rho=0.05$) retains a half-life between $659.83$ years and $314.89$ years over the same sweep.
+
+\section{Governance Implications and Limitations}
+
+Three practical recommendations follow from pairing the design-fiction review with the quantitative model:
+\begin{enumerate}
+  \item \textbf{Institutional separation of archives and platforms:} Consistent with OAIS \citep{iso14721_2025} and LOCKSS \citep{rosenthal2005requirements}, long-term cultural preservation should not share failure modes, commercial shutdown triggers, or automated takedown queues with primary distribution platforms.
+  \item \textbf{Mandatory error auditing and appeal parity:} Building on \citet{perel2016accountability} and transparency provisions in the EU Digital Services Act \citep{eu2022dsa}, jurisdictions mandating upload filtering should require public disclosure of false-positive rates, claim-dispute outcomes, and reinstatement timelines.
+  \item \textbf{Diversity over monoculture replication:} Copying files across multiple commercial hosts connected to a single proprietary hash registry leaves archives vulnerable to synchronized erasure; open standards and independent institutional governance are necessary to break correlation ($\rho \to 0$).
+\end{enumerate}
+
+\textbf{Limitations.} The model uses stylized parameters rather than proprietary platform takedown logs, which remain largely inaccessible to independent scholars \citep{perel2016accountability,gorwa2020algorithmic}. It also abstracts away selective curation, format migration costs, and jurisdictional divergence. Future work should calibrate $p_{\mathrm{fp}}$ and $r$ empirically using mandated transparency disclosures as they become publicly standardized.
+
+\section*{AI-Assistance Disclosure}
+
+Generative AI assistance (Gemini, Google) was used during the preparation of this working paper to support literature discovery verification, LaTeX and Markdown structural drafting, Python simulation scaffolding, unit-test authoring, and repository packaging. The author, Hyeon-Geun Oh, reviewed and retains full responsibility for all conceptual framing, scenario interpretation, analytical assumptions, bibliographic verification, and final scholarly content.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}
