@@ -3,7 +3,7 @@
 **Status:** Working paper v0.1.0 (GitHub draft published; **Zenodo DOI release NOT yet published**).
 
 - **Author:** Hyeon-Geun Oh (오현근)
-- **Affiliation:** Department of Cadastral Science, Cheongju University, Cheongju, Republic of Korea
+- **Affiliation:** Department of Land Management, College of Humanities and Social Sciences, Cheongju University, Cheongju, Republic of Korea
 - **ORCID:** https://orcid.org/0009-0007-6327-2520
 - **Repository:** https://github.com/ohhyeongeun/digital-memory-censorship-futures-paper
 
