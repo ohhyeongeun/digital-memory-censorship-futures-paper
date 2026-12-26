@@ -1,0 +1,179 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xeCJK}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\xeCJKsetup{AutoFakeSlant=true}
+\usepackage{graphicx,booktabs,array,tabularx,xcolor,enumitem}
+\usepackage[font=small,labelfont=bf,skip=6pt]{caption}
+\usepackage[round]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=teal!55!black,urlcolor=blue!60!black]{hyperref}
+\usepackage{xurl}
+\linespread{1.2}
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{2em}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\tablename}{表}
+\renewcommand{\figurename}{图}
+\renewcommand{\refname}{参考文献}
+
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+\usepackage{float,multirow}
+\xeCJKsetup{CJKspace=false}
+
+
+\title{算法圈占与数字记忆的消逝：\\自动化版权执法、平台治理与档案韧性的设计虚构评述}
+\author{吴贤根（Hyeon-Geun Oh）\\ 清州大学地籍学科，韩国清州\\ \small ORCID: \href{https://orcid.org/0009-0007-6327-2520}{0009-0007-6327-2520}}
+\date{2026年12月19日（工作论文 v0.1.0）\\[2pt] \small 中文译本；内容如有出入，以英文版为准}
+\begin{document}
+\maketitle
+\begin{abstract}
+自动化内容审核与版权执法系统已成为支配当代数字记忆的核心基础设施。公共讨论往往在两端之间摇摆：或轻视误判下架，或预言文明必然走向遗忘。本工作论文采用未来学与设计虚构（design fiction）的方法，考察作者《Open Mystery Worldview》笔记中关于自动化版权执法导致档案流失的推想情景\emph{耳虫}（\textit{ieowom}，earworm），并与Tom Scott于2012--2018年间发布的五部推想与讽刺性YouTube视频一并研读。六个文本一律严格视为\emph{推想性文化制品与设计虚构原型}，而非字面预测或经验主张。每个虚构母题都与经核实的同行评审文献及法规框架系统配对，涉及自动化版权过滤、链接失效、数字保存、社会评分、私有化监控、脆弱的自动化以及数字来世产业。最后，本文以可重复的离散时间模型与Monte Carlo档案存续模型，比较三种制度性保存模式在50年期内的表现。在程式化的基线假设下，存在单点故障的集中式平台档案半衰期为$11.24$年（50年存续率：解析$4.58\%$，Monte Carlo $4.66\%$）；相关性较高的商业多主机配置为$23.30$年（解析$22.59\%$，Monte Carlo $21.74\%$）；受LOCKSS与OAIS设计原则启发的去中心化开放标准档案，其程式化的相对半衰期基准达$629.84$年（解析$94.65\%$，Monte Carlo $94.38\%$），该数值适于比较对相关性的敏感度，而非预测现实中的寿命。敏感性分析表明，就长期文化记忆的韧性而言，消除相关联的下架单一化并嵌入定期审计与修复循环，优于简单的商业复制。
+
+\medskip
+\noindent\textbf{关键词：}数字保存；内容审核；版权执法；设计虚构；链接失效；平台治理
+\end{abstract}
+
+\section{引言}
+
+当代文化、科学与公民记录绝大多数生而数字，并存放于由私人运营、经算法中介的平台，而不是公共图书馆或开放存储库。法学与社会技术研究已经记录到，法定安全港制度如何激励中介机构部署自动化的通知—删除流程与感知指纹工具（如Content ID），使执法系统性地偏向删除，而非合理使用、戏仿或结合语境的评估 \citep{urban2016notice,perel2016accountability,lester2017dilemma,keller2018internet}。与此同时，对学术与法律引文的大规模实证审计表明，在十年尺度上，链接失效与引用失效持续存在 \citep{klein2014scholarly,zittrain2014perma}，这使\citet{kuny1998digital}关于可能出现“数字黑暗时代”的警告更显迫切。
+
+本工作论文以严谨的未来学视角，考察\emph{自动化版权执法}与\emph{长期档案流失}的交汇。具体而言，本文将推想情景\emph{耳虫}（\textit{ieowom}）形式化：这一思想实验设想，无处不在的自动模式匹配执法，会逐渐侵蚀集中式平台上无害的、转化性的或具有文化意义的录音录像。本文将其与Tom Scott于2012年至2018年发布的五部推想与讽刺性YouTube视频并读 \citep{scott2012welcometolife,scott2012ios6maps,scott2013oversight,scott2014dangerhumans,scott2018socialcredit}。本文不把这些文化制品当作预测，而是将其用作揭示制度失效模式的分析探针，再把每个母题落实到同行评审研究、技术标准与已生效的欧洲立法之上。
+
+\section{方法：作为分析工具的设计虚构}
+
+在未来学中，严谨的情景分析描绘似然的、可能的与可欲的未来，以检验制度韧性，而不是预测单一的确定轨迹 \citep{inayatullah2008six}。在人机交互与科学技术研究中，\emph{设计虚构}延续了这一传统，借助“叙事内原型” \citep{kirby2010future}、话语性推想物 \citep{bleecker2009design,dunne2013speculative}与世界构建实践 \citep{coulton2017design}，使隐而不见的治理假设变得可读。
+
+为严守认识论上的分寸，本评述遵循三条规则：
+\begin{enumerate}
+  \item \textbf{推想语料的边界：}五部Tom Scott视频与《Open Mystery Worldview》耳虫情景均明确归类为\emph{推想性文化制品}或讽刺作品，绝不当作经验证据或字面预测。
+  \item \textbf{以文献为据：}从语料中提取的每个叙事母题，均与经核实的学术出版物、国际保存标准或法定文书配对。
+  \item \textbf{量化转译：}自动化过度拦截与平台集中化所隐含的档案流失机制，被形式化为开源且经单元测试的存续模型（\texttt{src/\allowbreak{}archival\_\allowbreak{}model.\allowbreak{}py}），以便透明地比较结构性治理选择。
+\end{enumerate}
+
+\section{推想语料与同行评审研究的对应}
+
+表~\ref{tab:corpus-mapping}综合列出五部Tom Scott视频与耳虫情景，以及它们在现实中的学术与监管对应物。
+
+\begin{table}[htbp]
+\centering
+\caption{推想性文化制品与经核实的同行评审文献及法规框架的对应。资料来源：作者据表中所引著作整理。}
+\label{tab:corpus-mapping}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{4.7cm}>{\raggedright\arraybackslash}p{3.3cm}@{}}
+\toprule
+\textbf{制品（年份）} & \textbf{推想/讽刺母题} & \textbf{学术与监管对应物} & \textbf{认识论区分} \\
+\midrule
+\emph{Your New Social Credit Score}（2018） \citep{scott2018socialcredit} & 虚构的公民评分系统，限制言论与社会参与 & 自动化正当程序 \citep{citron2014scored}；中国演进中的社会信用体系 \citep{creemers2018china}；欧盟《人工智能法》风险分级 \citep{eu2024aiact} & 明确标示为虚构；现实中的评分形式各异，且存在法律争议。 \\
+\addlinespace
+\emph{Danger: Humans}（2014） \citep{scott2014dangerhumans} & 以非人类中心的视角，把人类的存续视为系统性风险 & 预见性未来思维 \citep{inayatullah2008six}；推想性重构 \citep{dunne2013speculative} & 推想寓言；有助于质疑自动化中以人类为最优的假设。 \\
+\addlinespace
+\emph{Oversight: Thank you for volunteering, citizen.}（2013） \citep{scott2013oversight} & 私有化、众包式的公民监控全景监狱 & 监控资本主义 \citep{zuboff2019age}；平台治理三角 \citep{gorwa2019platform}；平台监护 \citep{gillespie2018custodians} & 对私有化监督的讽刺；现实治理涉及国家、市场与公民社会诸方的竞争。 \\
+\addlinespace
+\emph{iOS 6 Maps: an explanation from Apple (parody)}（2012） \citep{scott2012ios6maps} & 平台系统性数据错误与脆弱的自动地图合成 & 算法审核的不透明 \citep{gorwa2020algorithmic}；引用失效与脆弱的解析器 \citep{klein2014scholarly,zittrain2014perma} & 对2012年一次产品发布的戏仿；说明单一来源流程中的错误放大。 \\
+\addlinespace
+\emph{Welcome to Life: the singularity, ruined by lawyers}（2012） \citep{scott2012welcometolife} & 上传的意识受DRM、分级许可与EULA所限 & 数字来世产业 \citep{ohman2017political}；CDSM第17条 \citep{eu2019cdsm}；DSA义务 \citep{eu2022dsa} & 受赛博朋克启发的虚构；戏剧化地呈现对数字存续的法律与商业圈占。 \\
+\addlinespace
+\emph{耳虫}（\textit{ieowom}）情景（《Open Mystery Worldview》） & 自动版权匹配造成无声的档案损耗 & 通知—删除的过度拦截 \citep{urban2016notice}；算法执法 \citep{perel2016accountability}；Content ID误判 \citep{lester2017dilemma}；LOCKSS与OAIS \citep{rosenthal2005requirements,iso14721_2025} & 设计虚构探针，引出第~\ref{sec:model}节的量化存续模型。 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{自动化版权过滤与算法审查}
+
+中介责任研究的一个核心经验洞见是：错误成本在结构上并不对称。当法规框架使托管服务商因用户上传的侵权内容面临经济责任时，理性的平台会采用低摩擦的删除流程与宁可过度拦截的自动过滤器 \citep{urban2016notice,keller2018internet}。\citet{perel2016accountability}表明，算法版权执法把侦测、裁断与处罚执行合并于不透明的私有系统之内，公众监督十分有限。\citet{lester2017dilemma}研究YouTube的Content ID，指出合法的合理使用与转化性创作始终面临“误判困境”：专有匹配逻辑使创作者无法事先预见或质疑错误主张。
+
+在欧盟，第2019/790号指令（欧盟）（CDSM指令，尤其是第17条）加剧了关于在线内容分享服务商强制上传过滤的争论 \citep{eu2019cdsm}；随后的《数字服务法》（第2022/2065号条例（欧盟））则为超大型在线平台引入系统性风险评估、透明度与救济义务 \citep{eu2022dsa}。加上\citet{gorwa2020algorithmic}对自动化内容审核的不透明与政治摩擦的分析，这些文献使\emph{耳虫}情景立足于具体的制度激励，而非臆测的阴谋。
+
+\subsection{链接失效、平台圈占与数字黑暗时代}
+
+即使没有主动下架，数字记录也面临慢性衰变。\citet{klein2014scholarly}发现，在1997年至2012年间发表于三个科学、技术与医学（STM）语料库的350多万篇论文中，约五分之一的论文出现引用失效；而在引用一般网络资源的论文中，这一比例升至十分之七。\citet{zittrain2014perma}则记录了美国最高法院判决与法律评论中严重的链接失效与内容漂移。更早之前，\citet{kuny1998digital}曾警告，专有格式、硬件过时与组织中断会使电子记忆面临“数字黑暗时代”。
+
+为应对这些威胁，\citet{rosenthal2005requirements}从LOCKSS保存网络中提炼出三项核心要求：（1）消除单点故障；（2）保持技术与制度的多样性，以避免单一化带来的脆弱；（3）定期审计，在潜伏错误累积之前加以发现和修复。开放档案信息系统（OAIS）参考模型 \citep{iso14721_2025}同样把长期保存形式化为一项明确的制度使命，独立于短期商业可行性。
+
+\subsection{评分、私有化监督与对数字存续的法律俘获}
+
+Tom Scott的其余推想视频揭示了相邻的治理压力。\citet{scott2018socialcredit}把自动化公民评分夸张为英国的统一官僚体系；相应的学术研究则考察预测性评分中正当程序的缺失 \citep{citron2014scored}、中国社会信用体系零散的现实 \citep{creemers2018china}，以及欧盟《人工智能法》中基于风险的社会评分禁令 \citep{eu2024aiact}。\citet{scott2013oversight}讽刺私有化监控，与\citet{zuboff2019age}对监控资本主义的批判、\citet{gillespie2018custodians}对平台监护的论述以及\citet{gorwa2019platform}的平台治理三角相呼应。最后，\citet{scott2012welcometolife}戏剧化地呈现了被DRM锁定的逝后存在；\citet{ohman2017political}在研究塑造数字来世产业的商业激励时，对这一母题作了严谨分析。
+
+\section{档案存续与半衰期的量化模型}
+\label{sec:model}
+
+\subsection{模型设定}
+
+设某数字文化对象保存于拥有$N \ge 1$个副本的保存制度之中，时间以年为单位离散推进，$t \in \{0, 1, \dots, 50\}$。每年该对象面临四种程式化机制：
+\begin{itemize}
+  \item \textbf{未恢复的误判下架率：}$q_{\mathrm{td}} = p_{\mathrm{fp}}(1 - r)$，其中$p_{\mathrm{fp}} \in [0,1]$为每年自动误判触发率，$r \in [0,1]$为申诉成功并恢复的概率。
+  \item \textbf{下架相关性（$\rho \in [0,1]$）：}比例为$\rho q_{\mathrm{td}}$的部分同时作用于全部副本（代表共享指纹登记库或集中式政策指令），而$(1 - \rho)q_{\mathrm{td}}$则独立作用于每个副本。
+  \item \textbf{相关平台冲击（$p_{\mathrm{shock}}$）：}每年同时全部丧失的概率（如商业停运、许可到期或服务条款圈占）。
+  \item \textbf{独立节点丧失（$p_{\mathrm{rot}}$）与审计修复（$q_{\mathrm{repair}}$）：}每个存续副本以概率$p_{\mathrm{rot}}$独立失效（链接失效、介质衰变或配置错误）。当$N > 1$时，缺失副本在年度审计中以概率$q_{\mathrm{repair}}$由存续的对等副本恢复。
+\end{itemize}
+
+每年全部丧失的解析概率$h$为
+\begin{equation}
+  h = 1 - (1 - p_{\mathrm{shock}})(1 - \rho q_{\mathrm{td}})\left[1 - p_{\mathrm{node,eff}}^{N}\right],
+\end{equation}
+其中$p_{\mathrm{node}} = 1 - (1 - p_{\mathrm{rot}})(1 - (1 - \rho)q_{\mathrm{td}})$；当$N > 1$时，$p_{\mathrm{node,eff}} = p_{\mathrm{node}}(1 - q_{\mathrm{repair}})$，当$N = 1$时，$p_{\mathrm{node,eff}} = p_{\mathrm{node}}$。须注意，式（1）是闭式近似，假设审计修复在$N$个副本同时消失之前连续发挥作用；而离散副本Monte Carlo模拟严格要求至少存在一个存续副本才能修复（这解释了失效率较高时二者的微小差异）。解析存续曲线为$S(t) = (1 - h)^t$，由此得档案半衰期（年）：
+\begin{equation}
+  t_{1/2} = \frac{\ln 0.5}{\ln(1 - h)}.
+\end{equation}
+本文以\texttt{src/\allowbreak{}archival\_\allowbreak{}model.\allowbreak{}py}中实现的离散副本Monte Carlo模拟检验解析模型，每种制度$5{,}000$个对象（随机种子$42$），并通过七项自动单元测试（\texttt{pytest}）。全部参数值均为用于比较性压力测试的\emph{程式化情景输入}，而非对任何具名平台的经验测量。
+
+\subsection{基线结果}
+
+表~\ref{tab:baseline-results}汇总三种基线制度。在存在单点故障的集中式制度下（$N=1$），半数记录在$11.24$年内丧失，到第$50$年完好留存的不足$5\%$。在相关的自动化执法制度下（$\rho=0.75$）再增加两个商业副本（$N=3$），半衰期仅提高到$23.30$年（第$50$年存续率：解析$22.59\%$，Monte Carlo $21.74\%$）。相比之下，拥有六个独立机构节点（$N=6$，对应\citealt{rosenthal2005requirements}所述LOCKSS部署副本数的下限）、低下架相关性（$\rho=0.05$）与强审计修复（$q_{\mathrm{repair}}=0.85$）的去中心化开放标准档案，解析半衰期达$629.84$年，50年后保留$94.65\%$的记录（Monte Carlo $94.38\%$）。
+
+\begin{table}[htbp]
+\centering
+\caption{三种保存制度的50年档案存续基线指标（5,000个Monte Carlo对象，随机种子42）。资料来源：作者模拟。}
+\label{tab:baseline-results}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\textbf{制度} & $N$ & $p_{\mathrm{fp}}$ & $\rho$ & \textbf{年丧失率$h$} & \textbf{半衰期$t_{1/2}$} & \textbf{第50年（解析）} & \textbf{第50年（MC）} \\
+\midrule
+集中式平台（单点故障） & 1 & 0.04 & 1.00 & 0.0598 & 11.24年 & 4.58\% & 4.66\% \\
+相关商业多主机 & 3 & 0.04 & 0.75 & 0.0293 & 23.30年 & 22.59\% & 21.74\% \\
+去中心化开放标准 & 6 & 0.01 & 0.05 & 0.0011 & 629.84年 & 94.65\% & 94.38\% \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/archival_survival.pdf}
+  \caption{（a）三种治理架构的五十年Monte Carlo档案存续曲线（每种制度$5{,}000$个对象，随机种子$=42$）。（b）档案半衰期对每年自动误判下架率$p_{\mathrm{fp}} \in [0.5\%, 12.0\%]$的对数尺度敏感性。资料来源：作者模拟。}
+  \label{fig:survival}
+\end{figure}
+
+\subsection{对误判下架率的敏感性}
+
+使$p_{\mathrm{fp}}$在每年$[0.5\%, 12.0\%]$范围内变动（图~\ref{fig:survival}b），可凸显相关保存与独立保存的结构性差异。在集中式制度下（$N=1$），半衰期由$17.97$年降至$5.95$年。在相关商业多主机制度下（$N=3, \rho=0.75$），半衰期由$55.48$年骤降至$9.85$年，表明随着自动误判加剧，共享的执法登记库会侵蚀冗余在理论上带来的大部分收益。相比之下，去中心化开放标准档案（$N=6, \rho=0.05$）在同一范围内仍保持$659.82$年至$314.89$年的程式化相对半衰期基准。
+
+\section{治理含义与局限}
+
+将设计虚构评述与量化模型结合，可得出三项实践建议：
+\begin{enumerate}
+  \item \textbf{档案与平台的制度分离：}依照OAIS \citep{iso14721_2025}与LOCKSS \citep{rosenthal2005requirements}，长期文化保存不应与主要发行平台共享失效模式、商业停运触发条件或自动下架队列。
+  \item \textbf{强制错误审计与对等申诉：}在\citet{perel2016accountability}与欧盟《数字服务法》透明度条款 \citep{eu2022dsa}的基础上，强制上传过滤的法域应要求公开误判率、争议处理结果与恢复时限。
+  \item \textbf{以多样性取代单一化复制：}把文件复制到连接同一专有哈希登记库的多个商业主机，会使档案面临同步抹除的风险；要打破相关性（$\rho \to 0$），必须依靠开放标准与独立的制度治理。
+\end{enumerate}
+
+\textbf{局限。}模型采用程式化参数，而非平台专有的下架日志；后者对独立学者而言大多仍无从获取 \citep{perel2016accountability,gorwa2020algorithmic}。模型也略去了选择性典藏、格式迁移成本与法域差异。随着法定透明度披露逐步标准化，未来工作应据此对$p_{\mathrm{fp}}$与$r$作经验校准。同样，本存储库的Lean~4形式化只证明内部的离散状态不变量（界限、单调性与参数排序），并不构成外部经验有效性的证据。
+
+\section{结论}
+将六部虚构作品与研究文献并读可见，它们共同的忧惧，即因自动化执法而导致的丧失，在现实中有据可查。在存续模型中，区分各制度的与其说是副本数量，不如说是副本是否会一同失效：半衰期在单一平台上约为11年，在相关的商业主机上为23年，在独立且经审计的档案中为630年。最后一个数字衡量的是相对敏感度，不是预测。利用如今要求平台披露的数据校准下架率与修复率，是必要的下一步。
+
+\section*{人工智能辅助声明}
+
+本工作论文的准备过程中使用了生成式人工智能（Gemini，Google），用于支持文献发现与核实、LaTeX与Markdown结构起草、Python模拟框架搭建、单元测试编写与存储库打包。作者吴贤根已审阅全文，并对全部概念框架、情景解释、分析假设、文献核实与最终学术内容负完全责任。
+
+\medskip\noindent 在2026年12月26日的修订中，使用Claude（Anthropic）对照Crossref核查文献记录，编译Lean文件（Lean 4.37.1，退出码0），起草新增的资料来源说明、关键词与结论，更正对引用失效估计的描述，并准备本中文译本。
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}

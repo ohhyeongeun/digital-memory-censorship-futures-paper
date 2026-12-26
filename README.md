@@ -97,3 +97,7 @@ Core mathematical invariants of `src/archival_model.py` are formally verified in
 - File: [`Formalization/ArchivalSurvivalInvariants.lean`](Formalization/ArchivalSurvivalInvariants.lean)
 - Key theorems: unit-interval survival bounds (`survivalCurve_bounded`), `S(0) = 1`, monotonicity in time and hazard (`survivalCurve_antitone_time`, `survivalCurve_antitone_hazard`), takedown appeal and audit repair reductions, weak and strict redundancy dominance over centralized SPOF (`redundancy_increases_annual_survival`, `redundancy_strictly_increases_survival_curve`), and half-life threshold dominance (`redundancy_dominates_half_life`).
 - Verify locally: `lean Formalization/ArchivalSurvivalInvariants.lean`
+
+---
+
+**중국어판 / 中文译本:** [PDF](paper/paper.zh.pdf) · [LaTeX](paper/paper.zh.tex) — 내용이 다르면 영어판을 따릅니다. 内容如有出入，以英文版为准。
