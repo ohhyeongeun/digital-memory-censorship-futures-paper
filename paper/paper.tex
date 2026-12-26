@@ -33,12 +33,17 @@ Platform Governance, and Archival Resilience}
 
 \date{December 19, 2026 \quad | \quad Working Paper v0.1.0}
 
+\setlength{\emergencystretch}{3em}
+\usepackage{xurl}
 \begin{document}
 
 \maketitle
 
 \begin{abstract}
 Automated content-moderation and copyright-enforcement systems have become core infrastructure governing contemporary digital memory. Public debate frequently oscillates between minimizing false-positive takedowns and forecasting inevitable civilizational forgetting. Adopting a futures-studies and design-fiction methodology, this working paper examines the speculative \emph{earworm} (\textit{ieowom}) automated copyright-enforcement archival-loss scenario (from the author's \emph{Open Mystery Worldview} notes) alongside five speculative and satirical YouTube videos by Tom Scott (2012--2018). All six items are treated strictly as \emph{speculative cultural artifacts and design-fiction prototypes}, not as literal predictions or empirical claims. Each fictional motif is systematically paired with verified peer-reviewed literature and statutory frameworks on automated copyright filtering, link rot, digital preservation, social scoring, privatized surveillance, brittle automation, and the digital afterlife industry. Finally, a reproducible discrete-time and Monte Carlo archival survival model compares three institutional preservation regimes over a 50-year horizon. Under stylized baseline assumptions, a centralized single-point-of-failure platform yields an archival half-life of $11.24$ years (50-year survival: $4.58\%$ analytical, $4.66\%$ Monte Carlo), a correlated commercial multi-host configuration yields $23.30$ years ($22.59\%$ analytical, $21.74\%$ Monte Carlo), and a decentralized open-standard archive inspired by LOCKSS and OAIS design principles achieves a stylized relative half-life benchmark of $629.84$ years ($94.65\%$ analytical, $94.38\%$ Monte Carlo)---useful for comparing correlation sensitivity rather than predicting real-world calendar longevity. Sensitivity analysis demonstrates that eliminating correlated takedown monocultures and embedding periodic audit-repair loops dominates naive commercial replication for long-term cultural memory resilience.
+
+\medskip
+\noindent\textbf{Keywords:} digital preservation; content moderation; copyright enforcement; design fiction; link rot; platform governance
 \end{abstract}
 
 \section{Introduction}
@@ -55,7 +60,7 @@ To maintain strict epistemic hygiene, our review enforces three rules:
 \begin{enumerate}
   \item \textbf{Speculative Corpus Boundary:} All five Tom Scott videos and the \emph{Open Mystery Worldview} earworm scenario are classified explicitly as \emph{speculative cultural artifacts} or satire---never as empirical evidence or literal predictions.
   \item \textbf{Literature Grounding:} Each narrative motif extracted from the corpus is paired with verified scholarly publications, international preservation standards, or statutory instruments.
-  \item \textbf{Quantitative Translation:} The archival-loss mechanism implied by automated over-blocking and platform centralization is formalized in an open-source, unit-tested survival model (\texttt{src/archival\_model.py}) to compare structural governance choices transparently.
+  \item \textbf{Quantitative Translation:} The archival-loss mechanism implied by automated over-blocking and platform centralization is formalized in an open-source, unit-tested survival model (\texttt{src/\allowbreak{}archival\_\allowbreak{}model.\allowbreak{}py}) to compare structural governance choices transparently.
 \end{enumerate}
 
 \section{Mapping the Speculative Corpus to Peer-Reviewed Scholarship}
@@ -64,7 +69,7 @@ Table~\ref{tab:corpus-mapping} synthesizes the five Tom Scott videos and the ear
 
 \begin{table}[htbp]
 \centering
-\caption{Speculative cultural artifacts mapped to verified peer-reviewed literature and statutory frameworks.}
+\caption{Speculative cultural artifacts mapped to verified peer-reviewed literature and statutory frameworks. Source: compiled by the author from the works cited in the table.}
 \label{tab:corpus-mapping}
 \small
 \begin{tabular}{@{}p{3.6cm}p{3.6cm}p{4.3cm}p{3.2cm}@{}}
@@ -123,7 +128,7 @@ where $p_{\mathrm{node}} = 1 - (1 - p_{\mathrm{rot}})(1 - (1 - \rho)q_{\mathrm{t
 \begin{equation}
   t_{1/2} = \frac{\ln 0.5}{\ln(1 - h)}.
 \end{equation}
-We validate the analytical model against a discrete-copy Monte Carlo simulation of $5{,}000$ objects per regime (seed $42$) implemented in \texttt{src/archival\_model.py} and verified by seven automated unit tests (\texttt{pytest}). All parameter values represent \emph{stylized scenario inputs} for comparative stress-testing rather than empirical measurements of any named platform.
+We validate the analytical model against a discrete-copy Monte Carlo simulation of $5{,}000$ objects per regime (seed $42$) implemented in \texttt{src/\allowbreak{}archival\_\allowbreak{}model.\allowbreak{}py} and verified by seven automated unit tests (\texttt{pytest}). All parameter values represent \emph{stylized scenario inputs} for comparative stress-testing rather than empirical measurements of any named platform.
 
 \subsection{Baseline Results}
 
@@ -131,9 +136,10 @@ Table~\ref{tab:baseline-results} summarizes the three baseline regimes. Under th
 
 \begin{table}[htbp]
 \centering
-\caption{Baseline 50-year archival survival metrics across three preservation regimes (5,000 Monte Carlo items, seed = 42).}
+\caption{Baseline 50-year archival survival metrics across three preservation regimes (5,000 Monte Carlo items, seed = 42). Source: author's simulation.}
 \label{tab:baseline-results}
 \small
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lccccccc@{}}
 \toprule
 \textbf{Regime} & $N$ & $p_{\mathrm{fp}}$ & $\rho$ & \textbf{Annual Loss $h$} & \textbf{Half-Life $t_{1/2}$} & \textbf{Yr 50 (Analytic)} & \textbf{Yr 50 (MC)} \\
@@ -142,14 +148,14 @@ Centralized Platform (SPOF) & 1 & 0.04 & 1.00 & 0.0598 & 11.24 yr & 4.58\% & 4.6
 Correlated Commercial Multi-Host & 3 & 0.04 & 0.75 & 0.0293 & 23.30 yr & 22.59\% & 21.74\% \\
 Decentralized Open-Standard & 6 & 0.01 & 0.05 & 0.0011 & 629.84 yr & 94.65\% & 94.38\% \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 \IfFileExists{figures/archival_survival.pdf}{%
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth]{figures/archival_survival.pdf}
-  \caption{(a) Fifty-year Monte Carlo archival survival curves for three governance architectures ($5{,}000$ items per regime, seed $=42$). (b) Log-scale sensitivity of archival half-life to annual automated false-positive takedown rates $p_{\mathrm{fp}} \in [0.5\%, 12.0\%]$.}
+  \caption{(a) Fifty-year Monte Carlo archival survival curves for three governance architectures ($5{,}000$ items per regime, seed $=42$). (b) Log-scale sensitivity of archival half-life to annual automated false-positive takedown rates $p_{\mathrm{fp}} \in [0.5\%, 12.0\%]$. Source: author's simulation.}
   \label{fig:survival}
 \end{figure}%
 }{}
@@ -169,9 +175,14 @@ Three practical recommendations follow from pairing the design-fiction review wi
 
 \textbf{Limitations.} The model uses stylized parameters rather than proprietary platform takedown logs, which remain largely inaccessible to independent scholars \citep{perel2016accountability,gorwa2020algorithmic}. It also abstracts away selective curation, format migration costs, and jurisdictional divergence. Future work should calibrate $p_{\mathrm{fp}}$ and $r$ empirically using mandated transparency disclosures as they become publicly standardized. Similarly, the repository's Lean~4 formalization certifies only internal discrete-state invariants (bounds, monotonicity, and parameter ordering) and does not constitute evidence of external empirical validity.
 
+\section{Conclusion}
+Reading six fictional works beside the research literature showed that their shared fear, loss through automated enforcement, has documented real counterparts. In the survival model, what separated the regimes was less the number of copies than whether the copies could fail together: half-life was about 11 years on a single platform, 23 years on correlated commercial hosts and 630 years in an independent, audited archive. The last figure measures relative sensitivity and is not a forecast. Calibrating takedown and repair rates with the disclosures now required of platforms is the necessary next step.
+
 \section*{AI-Assistance Disclosure}
 
 Generative AI assistance (Gemini, Google) was used during the preparation of this working paper to support literature discovery verification, LaTeX and Markdown structural drafting, Python simulation scaffolding, unit-test authoring, and repository packaging. The author, Hyeon-Geun Oh, reviewed and retains full responsibility for all conceptual framing, scenario interpretation, analytical assumptions, bibliographic verification, and final scholarly content.
+
+\medskip\noindent In the revision of 26 December 2026, Claude (Anthropic) was used to check the bibliographic records against Crossref, to compile the Lean file (Lean 4.37.1, exit code 0), and to draft the added source notes, keywords and conclusion.
 
 \bibliographystyle{plainnat}
 \bibliography{references}

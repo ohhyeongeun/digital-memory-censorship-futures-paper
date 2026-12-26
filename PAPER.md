@@ -92,9 +92,15 @@ Sweeping $p_{\text{fp}}$ from $0.5\%$ to $12.0\%$ per year illustrates the struc
 
 This working paper relies on stylized scenario parameters to isolate structural dynamics rather than empirical measurements of proprietary platform takedown logs (which remain largely opaque to independent researchers; see Perel & Elkin-Koren, 2016; Gorwa et al., 2020). Furthermore, the model treats object value uniformly and omits selective archival curation, jurisdictional variation, and cryptographic migration costs. Any accompanying Lean 4 formalization certifies **internal logical invariants** on the discrete model only and does not imply external empirical validity.
 
+## Conclusion
+
+Reading six fictional works beside the research literature showed that their shared fear, loss through automated enforcement, has documented real counterparts. In the survival model, what separated the regimes was less the number of copies than whether the copies could fail together: half-life was about 11 years on a single platform, 23 years on correlated commercial hosts and 630 years in an independent, audited archive. The last figure measures relative sensitivity and is not a forecast. Calibrating takedown and repair rates with the disclosures now required of platforms is the necessary next step.
+
 ## 7. AI-Assistance Disclosure
 
 Generative AI assistance (Gemini, Google) was used during the preparation of this working paper to assist with bibliographic discovery and verification, LaTeX and Markdown structural drafting, Python simulation scaffolding, unit-test generation, and repository packaging. The author, Hyeon-Geun Oh (오현근), retains full responsibility for the conceptual framing, scenario interpretation, analytical assumptions, and verification of all published materials.
+
+In the revision of 26 December 2026, Claude (Anthropic) was used to check the bibliographic records against Crossref, to compile the Lean file (Lean 4.37.1, exit code 0), and to draft the added source notes, keywords and conclusion.
 
 ## References
 
